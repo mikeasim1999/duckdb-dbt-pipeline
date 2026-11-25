@@ -1,0 +1,56 @@
+models:
+  - name: job_postings
+    description: Cleaned postings;
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_id
+        description: Scrapers posting id.
+      - name: job_title
+        description: Scraped posting title
+      - name: company_name
+        description: Employer name
+      - name: job_location
+        description: Where the company / job is
+      - name: job_via
+        description: Job board
+      - name: job_posted_at
+        description: How long ago the job was posted
+      - name: job_salary
+        description: Listed pay range
+      - name: job_schedule_type
+        description: Level of commitment (full time, part time, contract, etc.)
+      - name: job_work_from_home
+        description: Boolean field indicating if the job is remote
+      - name: search_date
+        description: When the scraper ran
+      - name: search_term
+        description: Keyword(s) that generated the posting
+
+  - name: jobs_per_month
+    description: Number of postings per month;
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: The month pertaining to each role and number of postings presented as a date
+      - name: role
+        description: The job title as it pertains to number of postings
+      - name: postings
+        description: Number of postings captured for each month and role
+
+  - name: top_locations
+    description: Top 10 locations base don number of postings;
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_location
+        description: The location of the company / job
+      - name: postings
+        description: Number of postings captured for each location
